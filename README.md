@@ -4,6 +4,14 @@ Mention it. Save it.
 
 SaveAgent is an independent, user-initiated content-saving assistant. Initial target: X, using the official API. It is not affiliated with X.
 
+## v0.2.0 — offline request planning
+
+- Strict explicit commands, e.g. `@SaveAgent save video` and `@SaveAgent 保存视频`.
+- Identify exactly one replied-to original post from API-shaped metadata; ignore quotes or arbitrary links.
+- Ignore unrelated mentions, self-requests, duplicate IDs, and previously opted-out users. Handle explicit stop requests without sending a reply.
+- Prepare a draft linking only to an original post when a supplied lookup confirms a public author, matching post ID, and no known sensitive or restricted status. Unknown states produce no link.
+- No live target lookup, automatic posting, download service, media redistribution, or durable opt-out/duplicate storage yet. Offline CI does not use credentials.
+
 ## v0.1.0 — read-only validation
 
 - Verify the authenticated account with `GET /2/users/me`.
@@ -18,8 +26,8 @@ The access token must be an OAuth 2.0 user-context token. Never commit secrets. 
 
 ## Roadmap
 
-1. Identity and mention access validation.
-2. Explicit request detection and reply preview with synthetic fixtures.
+1. Identity validation passed; real mention-page read still pending (run the smoke workflow with `check_mentions` enabled).
+2. Explicit request detection and reply preview implemented and tested using synthetic fixtures. Live integration is pending.
 3. Dedicated automated account, opt-out and duplicate suppression, policy-compliant public reply, budget guard.
 4. Authorized saving options only after platform and rights requirements are confirmed.
 
