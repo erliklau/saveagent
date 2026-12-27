@@ -1,0 +1,31 @@
+name: X API smoke test
+on:
+  workflow_dispatch:
+    inputs:
+      check_mentions:
+        description: Read one page of mentions (additional billable request)
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  smoke:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run offline tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Verify X user context
+        env:
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          CHECK_MENTIONS: ${{ inputs.check_mentions }}
+        run: |
+          if [ "$CHECK_MENTIONS" = "true" ]; then
+            python3 smoke.py --mentions
+          else
+            python3 smoke.py
+          fi
